@@ -1,0 +1,281 @@
+/*
+ * Scoped UIverse component styles adapted for INDEX monochromatic palette.
+ * Paper: #FFFFFF | Ink: #0A0A0A | Graphite: #242424 | Ash: #A0A0A0 | Light grey: #D8D8D8
+ */
+
+/*
+From Uiverse.io by Navarog21 - https://uiverse.io/Navarog21/loud-bird-67
+MIT License, Copyright (c) Navarog21 (Arkiweez)
+*/
+.uiverse-bracket-btn {
+  width: auto;
+  min-width: 11.5em;
+  padding: 0.75em 1.5em;
+  position: relative;
+  min-height: 2.9em;
+  border: 1.5px solid #0a0a0a;
+  outline: none;
+  background-color: transparent;
+  color: #0a0a0a;
+  transition:
+    box-shadow 0.45s ease,
+    background-color 0.35s ease,
+    color 0.35s ease;
+  cursor: pointer;
+  border-radius: 0.15em;
+}
+
+.uiverse-bracket-btn::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 4%;
+  width: 92%;
+  height: 12px;
+  background-color: #ffffff;
+  transition: transform 0.45s ease;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.uiverse-bracket-btn::before {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 4%;
+  width: 92%;
+  height: 12px;
+  background-color: #ffffff;
+  transition: transform 0.45s ease;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.uiverse-bracket-btn:hover::before,
+.uiverse-bracket-btn:hover::after,
+.uiverse-bracket-btn:focus-visible::before,
+.uiverse-bracket-btn:focus-visible::after {
+  transform: scaleX(0);
+}
+
+.uiverse-bracket-btn:hover,
+.uiverse-bracket-btn:focus-visible {
+  box-shadow: inset 0px 0px 20px rgba(10, 10, 10, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiverse-bracket-btn,
+  .uiverse-bracket-btn::before,
+  .uiverse-bracket-btn::after {
+    transition: none;
+  }
+}
+
+/*
+From Uiverse.io by eslam-hany - https://uiverse.io/eslam-hany/strange-goose-48
+MIT License, Copyright (c) eslam-hany (Eslam Hany)
+*/
+.uiverse-input-group {
+  position: relative;
+  width: 100%;
+}
+
+.uiverse-input-field {
+  width: 100%;
+  height: 46px;
+  border: none;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  background-color: #ffffff;
+  color: #0a0a0a;
+  box-shadow: 0 3px 6px rgba(10, 10, 10, 0.12);
+  transition: box-shadow 0.35s ease;
+}
+
+.uiverse-input-field:focus {
+  box-shadow: none;
+}
+
+.uiverse-input-label {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: #303030;
+  font-size: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  transition:
+    top 0.35s ease,
+    left 0.35s ease,
+    font-size 0.35s ease,
+    color 0.35s ease;
+}
+
+.uiverse-input-field:focus + .uiverse-input-label,
+.uiverse-input-field:not(:placeholder-shown) + .uiverse-input-label {
+  top: -10px;
+  left: 0;
+  font-size: 11px;
+  color: #0a0a0a;
+  transform: translateY(0);
+}
+
+.uiverse-input-topline {
+  position: absolute;
+  content: "";
+  background-color: #0a0a0a;
+  width: 0%;
+  height: 1.5px;
+  right: 0;
+  top: 0;
+  transition: width 0.45s ease;
+}
+
+.uiverse-input-underline {
+  position: absolute;
+  content: "";
+  background-color: #0a0a0a;
+  width: 0%;
+  height: 1.5px;
+  right: 0;
+  bottom: 0;
+  transition: width 0.45s ease;
+}
+
+.uiverse-input-field:focus ~ .uiverse-input-topline,
+.uiverse-input-field:focus ~ .uiverse-input-underline {
+  width: 100%;
+}
+
+/*
+From Uiverse.io by mrhyddenn - https://uiverse.io/mrhyddenn/brown-penguin-10
+MIT License, Copyright (c) mrhyddenn
+*/
+.uiverse-tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.uiverse-tooltip-bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 5px 10px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  background-color: #ffffff;
+  color: #0a0a0a;
+  border: 1px solid #d8d8d8;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  z-index: 30;
+}
+
+.uiverse-tooltip-wrap:hover .uiverse-tooltip-bubble,
+.uiverse-tooltip-wrap:focus-within .uiverse-tooltip-bubble {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Dark-surface variant for Colophon (#0A0A0A background) */
+.uiverse-tooltip-wrap--dark .uiverse-tooltip-bubble {
+  background-color: #242424;
+  color: #ffffff;
+  border-color: #303030;
+}
+
+/*
+From Uiverse.io by Mahmoud-walid - https://uiverse.io/Mahmoud-walid/cuddly-dingo-93
+MIT License, Copyright (c) Jerry Low - https://codepen.io/jerrylow/pen/JjdrmwY
+*/
+.uiverse-ball-loader {
+  position: relative;
+  width: 56px;
+  height: 76px;
+}
+
+.uiverse-ball-sphere {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 1.5px solid #0a0a0a;
+  background-color: #ffffff;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 35% 30%, #ffffff 0%, #e5e5e5 60%, #bfbfbf 100%);
+}
+
+.uiverse-ball-sphere::before,
+.uiverse-ball-sphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid #0a0a0a;
+}
+
+.uiverse-ball-sphere::before {
+  transform: rotateX(65deg);
+}
+
+.uiverse-ball-sphere::after {
+  transform: rotateY(65deg);
+}
+
+.uiverse-ball-shadow {
+  width: 40px;
+  height: 8px;
+  margin: 14px auto 0;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.22);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .uiverse-ball-sphere {
+    animation:
+      uiverseBallBounce 0.7s ease-in-out infinite alternate,
+      uiverseBallSpin 2.4s linear infinite;
+  }
+
+  .uiverse-ball-shadow {
+    animation: uiverseBallShadow 0.7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes uiverseBallBounce {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(14px);
+  }
+}
+
+@keyframes uiverseBallSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes uiverseBallShadow {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0.34;
+  }
+}
