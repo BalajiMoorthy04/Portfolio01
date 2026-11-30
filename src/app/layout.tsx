@@ -22,6 +22,10 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://balajim.cc.cd"),
+  alternates: {
+    canonical: "/",
+  },
   title: "INDEX — An Ongoing Study of Balaji",
   description:
     "An editorial digital publication documenting the identity, projects, toolkit, field notes, and evolution of Balaji M — AI & Data Science student.",
