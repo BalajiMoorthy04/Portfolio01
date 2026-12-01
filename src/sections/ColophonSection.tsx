@@ -153,7 +153,7 @@ export function ColophonSection() {
         <div className="mt-16 grid gap-6 border-t border-[#242424] pt-8 font-mono text-[11px] uppercase tracking-[0.15em] text-[#A0A0A0] sm:grid-cols-12 sm:items-center">
           <div className="sm:col-span-4">
             <span>
-              Typography: Instrument Serif, Manrope, IBM Plex Mono
+              Typography: Cormorant Garamond, Plus Jakarta Sans, Space Mono
             </span>
           </div>
           <div className="sm:col-span-5">
