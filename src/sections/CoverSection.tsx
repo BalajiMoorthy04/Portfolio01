@@ -3,6 +3,7 @@
 import React from "react";
 import { PROFILE } from "@/data/publication";
 import { PortraitFrame } from "@/components/PortraitFrame";
+import { ScrollParallax } from "@/components/ScrollParallax";
 
 export function CoverSection() {
   return (
@@ -31,12 +32,14 @@ export function CoverSection() {
                 {PROFILE.publicationSubtitle}
               </p>
 
-              <h1
-                id="cover-heading"
-                className="mt-4 font-serif text-[clamp(4rem,11vw,8.75rem)] leading-[0.88] tracking-[-0.03em] text-[#0A0A0A]"
-              >
-                {PROFILE.publicationTitle}
-              </h1>
+              <ScrollParallax depth={16} jiggle>
+                <h1
+                  id="cover-heading"
+                  className="mt-4 font-serif text-[clamp(4rem,11vw,8.75rem)] leading-[0.88] tracking-[-0.03em] text-[#0A0A0A]"
+                >
+                  {PROFILE.publicationTitle}
+                </h1>
+              </ScrollParallax>
 
               <div className="mt-8 border-t border-[#0A0A0A] pt-5 sm:mt-12">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0A0A0A]">

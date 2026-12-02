@@ -4,6 +4,7 @@ import React from "react";
 import { PROJECTS, ProjectCaseStudy } from "@/data/publication";
 import { RevealWrapper } from "@/components/RevealWrapper";
 import { BracketButton } from "@/components/uiverse/BracketButton";
+import { ScrollParallax } from "@/components/ScrollParallax";
 
 interface SelectedWorkSectionProps {
   onOpenProject: (project: ProjectCaseStudy) => void;
@@ -103,7 +104,8 @@ export function SelectedWorkSection({
 
               {/* Right: Monochromatic Architectural Schematic Plate */}
               <div className="lg:col-span-6">
-                <div className="border border-[#D8D8D8] bg-[#FAFAFA] p-6 sm:p-8">
+                <ScrollParallax depth={14} jiggle>
+                  <div className="border border-[#D8D8D8] bg-[#FAFAFA] p-6 sm:p-8">
                   <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#A0A0A0]">
                     <span>FIG. 02 — SYSTEM SCHEMATIC</span>
                     <span>{project.status}</span>
@@ -155,6 +157,7 @@ export function SelectedWorkSection({
                     <text x="479" y="180" textAnchor="middle" fill="#666666" fontSize="9" fontFamily="monospace">Remote Telemetry</text>
                   </svg>
                 </div>
+                </ScrollParallax>
               </div>
             </article>
           ))}
