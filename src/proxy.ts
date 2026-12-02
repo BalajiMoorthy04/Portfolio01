@@ -12,6 +12,8 @@ export function proxy(request: NextRequest) {
   const isLocal =
     host.startsWith("localhost") ||
     host.startsWith("127.0.0.1") ||
+    host.startsWith("0.0.0.0") ||
+    host.startsWith("[::1]") ||
     host.startsWith("192.168.") ||
     host.startsWith("10.");
 
@@ -23,3 +25,9 @@ export function proxy(request: NextRequest) {
 
   return NextResponse.next();
 }
+
+export const config = {
+  matcher: [
+    "/((?!_next/static|_next/image|images/|resume/|favicon.ico).*)",
+  ],
+};

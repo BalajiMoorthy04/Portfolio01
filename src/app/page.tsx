@@ -1,5 +1,5 @@
-import { IndexPublication } from "@/components/IndexPublication";
+import { CinematicPortfolio } from "@/components/cinematic/CinematicPortfolio";
 
 export default function Home() {
-  return <IndexPublication />;
+  return <CinematicPortfolio />;
 }

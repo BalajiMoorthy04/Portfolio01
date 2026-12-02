@@ -63,6 +63,7 @@ export interface ProjectCaseStudy {
   futureImprovements: string[];
   challenges: string[];
   lessonsLearned: string[];
+  coverImage?: string;
   relatedToolkitIds: string[];
   links: {
     github?: string;
@@ -109,11 +110,13 @@ export interface RecordEntry {
     | "Projects"
     | "Learning Milestones"
     | "Hackathons"
+    | "Hackathons & Projects"
     | "Research"
     | "Certifications"
     | "Achievements";
   event: string;
   description: string;
+  highlights?: { label: string; detail: string }[];
   relatedProjectId?: string;
   isPlaceholder?: boolean;
 }
@@ -334,25 +337,116 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
     limitations: [
       "Currently at the concept and architecture stage; physical waterproofing and submerged optical attenuation have not yet been field-tested.",
-      "[Placeholder — Add measured power-budget or sensor-drift constraints once benchtop trials are run.]",
     ],
     actualContribution:
       "Conceived the autonomous conservation buoy architecture, selected the sensing/power/telemetry stack (ESP32, BH1750, LoRa, Solar/Li-ion), and designed the threshold-based decision workflow.",
     futureImprovements: [
       "Benchtop validation of BH1750 readings through turbid water columns.",
       "Duty-cycle optimization based on multi-day solar recharge curves.",
-      "[Placeholder — Add empirical calibration or enclosure iterations after physical prototyping.]",
     ],
-    challenges: [
-      "[Placeholder — Document physical waterproofing, optical attenuation, and power-budget challenges once benchtop testing begins.]",
-    ],
-    lessonsLearned: [
-      "[Placeholder — Record empirical findings and engineering trade-offs as prototyping progresses.]",
-    ],
+    challenges: [],
+    lessonsLearned: [],
+    coverImage: "/images/darkwave-scene.jpg",
     relatedToolkitIds: ["data", "analytics", "exploration"],
     links: {
       github: "https://github.com/BalajiMoorthy04/Darkwave",
     },
+  },
+  {
+    id: "smart-irrigation",
+    number: "02",
+    title: "Smart Irrigation System",
+    subtitle: "Data-Driven Precision Farming & Automated Watering Logic",
+    year: "2025",
+    category: "IoT / Data-Driven Agriculture",
+    status: "Completed",
+    shortIntro:
+      "Analyzed real-time soil moisture sensor data to drive automated irrigation decisions—converting raw readings into actionable watering thresholds to cut water wastage.",
+    overview:
+      "Built as a data-driven agriculture system, this project connects real-time soil moisture sensing with threshold-based irrigation control so water is delivered only when soil conditions require it.",
+    problemMotivation:
+      "Fixed-schedule manual watering ignores actual soil moisture levels, leading to over-irrigation, water wastage, and inconsistent crop hydration.",
+    concept:
+      "Continuously monitor soil moisture readings, translate raw sensor values into calibrated moisture states, and automate irrigation actuation around defined thresholds.",
+    proposedSolution:
+      "Ingest real-time soil moisture sensor data, evaluate readings against actionable watering thresholds, and trigger automated irrigation only within deficit windows to support sustainable resource management.",
+    architecture: {
+      summary:
+        "Sensor data acquisition, threshold evaluation logic, and automated irrigation actuation.",
+      subsystems: [
+        {
+          code: "AGR-01",
+          name: "Soil Moisture Sensing",
+          role: "Captures real-time soil moisture readings from the field.",
+        },
+        {
+          code: "AGR-02",
+          name: "Threshold Decision Logic",
+          role: "Converts raw sensor readings into actionable watering thresholds.",
+        },
+        {
+          code: "AGR-03",
+          name: "Automated Irrigation Control",
+          role: "Triggers watering only when moisture drops below target bounds, reducing wastage.",
+        },
+      ],
+      flows: [
+        "Soil Moisture Sensor → Data Acquisition (Real-Time Readings)",
+        "Data Acquisition → Threshold Logic (Actionable Watering Bounds)",
+        "Threshold Logic → Irrigation Actuator (Automated Watering Decision)",
+      ],
+    },
+    technicalWorkflow: [
+      "Collect real-time soil moisture sensor readings.",
+      "Normalize and evaluate raw sensor values against defined watering thresholds.",
+      "Trigger automated irrigation when soil moisture falls below the threshold.",
+      "Halt irrigation once target moisture levels are restored to prevent water wastage.",
+    ],
+    components: [
+      "Soil Moisture Sensors",
+      "Threshold Decision Logic",
+      "Automated Irrigation Control",
+      "Real-Time Sensor Data",
+    ],
+    technologiesUsed: [
+      {
+        name: "Soil Moisture Sensors",
+        purpose: "Real-time field moisture measurement.",
+      },
+      {
+        name: "Data Analysis & Threshold Logic",
+        purpose: "Converting raw sensor readings into actionable watering decisions.",
+      },
+      {
+        name: "Automated Actuation",
+        purpose: "Reducing water wastage through data-informed irrigation control.",
+      },
+    ],
+    developmentProcess: [
+      "Analyzed real-time soil moisture sensor behavior across dry and watered states.",
+      "Defined threshold rules to translate raw readings into reliable irrigation triggers.",
+      "Validated automated decision flow for sustainable water resource management.",
+    ],
+    designDecisions: [
+      {
+        decision: "Threshold-driven irrigation over fixed timers",
+        rationale:
+          "Bases watering directly on measured soil moisture rather than assumptions, cutting unnecessary water usage.",
+      },
+    ],
+    limitations: [
+      "Threshold calibration depends on local soil type and crop moisture requirements.",
+    ],
+    actualContribution:
+      "Analyzed real-time soil moisture sensor data, built the threshold logic converting raw readings into automated irrigation decisions, and aligned the workflow with sustainable farming outcomes.",
+    futureImprovements: [
+      "Expand historical moisture logging for seasonal trend analysis and dashboarding.",
+    ],
+    challenges: [],
+    lessonsLearned: [],
+    coverImage: "/images/smart-irrigation.jpg",
+    relatedToolkitIds: ["data", "analytics", "exploration"],
+    links: {},
   },
 ];
 
@@ -368,8 +462,8 @@ export const TOOLKIT_CATEGORIES: ToolkitCategory[] = [
     title: "Data",
     summary:
       "Foundational languages and tools for querying, cleaning, and structuring tabular datasets.",
-    technologies: ["SQL", "Python", "Excel"],
-    relatedProjectIds: ["darkwave"],
+    technologies: ["SQL", "Python", "Pandas", "NumPy", "Excel"],
+    relatedProjectIds: ["darkwave", "smart-irrigation"],
     usedFor:
       "Writing relational queries, inspecting datasets, cleaning raw records, and building structured analytical summaries.",
     currentLearningFocus:
@@ -386,9 +480,10 @@ export const TOOLKIT_CATEGORIES: ToolkitCategory[] = [
       "Data Visualization",
       "Analytical Methods",
       "Power BI",
+      "Tableau",
       "R",
     ],
-    relatedProjectIds: ["darkwave"],
+    relatedProjectIds: ["darkwave", "smart-irrigation"],
     usedFor:
       "Exploratory data analysis (EDA), framing analytical questions, and designing uncluttered charts that communicate findings clearly.",
     currentLearningFocus:
@@ -420,7 +515,14 @@ export const TOOLKIT_CATEGORIES: ToolkitCategory[] = [
     title: "Development",
     summary:
       "Programming and engineering tools for turning ideas into working prototypes and interactive interfaces.",
-    technologies: ["Java", "Python", "Streamlit", "Web Development", "Git & GitHub"],
+    technologies: [
+      "Java",
+      "Python",
+      "Streamlit",
+      "Web Development",
+      "Git & GitHub",
+      "VS Code",
+    ],
     relatedProjectIds: ["darkwave"],
     usedFor:
       "Object-oriented programming fundamentals, building lightweight data interfaces, and version-controlling project iterations.",
@@ -496,17 +598,32 @@ export const THE_RECORD: RecordEntry[] = [
     category: "Education",
     event: "Began B.Tech in Artificial Intelligence & Data Science",
     description:
-      "Enrolled at M. Kumarasamy College of Engineering, starting formal undergraduate study in AI, computing, and data science.",
+      "Enrolled at M. Kumarasamy College of Engineering, Karur, starting formal undergraduate study in AI, computing, and data science.",
   },
   {
     id: "rec-2025",
     year: "2025",
     status: "Completed",
-    category: "Learning Milestones",
-    event: "Foundational Programming & Data Exploration",
+    category: "Hackathons & Projects",
+    event: "Hackathon Wins & Precision Farming System",
     description:
-      "[Editable Placeholder — Add verified 2025 coursework, workshops, or foundational milestones in Python, SQL, and analytics.]",
-    isPlaceholder: true,
+      "Combined competitive rapid prototyping with data-driven IoT engineering across hackathons and applied builds:",
+    highlights: [
+      {
+        label: "HackNova 2025 — Winner, 1st Prize",
+        detail: "Awarded 1st Prize for building a practical, data-driven system.",
+      },
+      {
+        label: "Appradix 2025 (Appathon) — 3rd Prize",
+        detail: "Secured 3rd Prize applying rapid prototyping and problem-solving.",
+      },
+      {
+        label: "Smart Irrigation System for Precision Farming",
+        detail:
+          "Analyzed real-time soil moisture sensor data and built threshold logic to automate watering and cut water wastage.",
+      },
+    ],
+    relatedProjectId: "smart-irrigation",
   },
   {
     id: "rec-2026",
@@ -523,10 +640,9 @@ export const THE_RECORD: RecordEntry[] = [
     year: "2027",
     status: "Planned",
     category: "Learning Milestones",
-    event: "Applied Practice & Technical Growth (Upcoming)",
+    event: "Applied Practice & Industry Readiness",
     description:
-      "[Placeholder — Planned timeframe for future internships, research, or applied data projects. Not yet completed.]",
-    isPlaceholder: true,
+      "Planned focus on data analytics internships, end-to-end SQL/Python/BI projects, and applied AI & machine learning practice.",
   },
   {
     id: "rec-2028",
@@ -536,6 +652,5 @@ export const THE_RECORD: RecordEntry[] = [
     event: "Expected Graduation — Class of 2028",
     description:
       "Anticipated completion of B.Tech in Artificial Intelligence and Data Science at M. Kumarasamy College of Engineering.",
-    isPlaceholder: true,
   },
 ];

@@ -1,26 +1,28 @@
 @import "tailwindcss";
-@import "../styles/uiverse.css";
 @source "../";
 
 :root {
   color-scheme: light;
-  --ink: #0a0a0a;
-  --paper: #ffffff;
-  --graphite: #242424;
-  --ash: #a0a0a0;
-  --light-grey: #d8d8d8;
-  --dark-grey: #303030;
+  /* Editorial Daylight Palette: Warm Alabaster + Deep Ink + Emerald Teal + Terracotta */
+  --bg-primary: #f7f5f0;
+  --bg-secondary: #efece4;
+  --surface: #ffffff;
+  --accent-jade: #0f766e;
+  --accent-copper: #c2410c;
+  --accent-apricot: #b45309;
+  --text-main: #141820;
+  --text-muted: #525866;
 }
 
 @theme inline {
-  --font-serif: var(--font-serif), Georgia, serif;
-  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 html {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg-primary);
+  color: var(--text-main);
   font-family: var(--font-sans), system-ui, sans-serif;
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
@@ -28,36 +30,16 @@ html {
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--bg-primary);
+  color: var(--text-main);
   overflow-x: hidden;
 }
 
-/* Prevent sticky header from covering chapter headings on anchor jump */
 section[id],
 footer[id] {
-  scroll-margin-top: 64px;
+  scroll-margin-top: 84px;
 }
 
-/* Gentle, reduced-motion-safe section reveal */
-.editorial-reveal {
-  opacity: 1;
-  transform: none;
-  @media (prefers-reduced-motion: no-preference) {
-    transition:
-      opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-}
-
-.editorial-reveal[data-visible="false"] {
-  @media (prefers-reduced-motion: no-preference) {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-/* Native <dialog> top-layer scroll containment */
 dialog:modal {
   overscroll-behavior: contain;
 }
@@ -65,17 +47,15 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(10, 10, 10, 0.55);
-  backdrop-filter: blur(4px);
+  background: rgba(20, 24, 32, 0.45);
+  backdrop-filter: blur(8px);
 }
 
-/* High-contrast accessible focus indicator */
 :where(a:any-link, button, input, textarea, select, [tabindex="0"]):focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent-jade);
   outline-offset: 3px;
 }
 
-/* Visually hidden utility that reveals skip links on focus */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -88,27 +68,24 @@ dialog::backdrop {
   white-space: nowrap !important;
 }
 
-/* Subtle editorial underline transition */
-.editorial-link {
-  position: relative;
-  display: inline-block;
-  text-decoration: none;
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
 }
 
-.editorial-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 1px;
-  background-color: currentColor;
-  transform: scaleX(0.35);
-  transform-origin: left;
-  transition: transform 0.25s ease;
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-.editorial-link:hover::after,
-.editorial-link:focus-visible::after {
-  transform: scaleX(1);
+::-webkit-scrollbar-track {
+  background: #f7f5f0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(15, 118, 110, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(194, 65, 12, 0.45);
 }

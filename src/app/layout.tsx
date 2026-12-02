@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
-  Space_Mono,
-} from "next/font/google";
+import { Inter, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const cormorantGaramond = Cormorant_Garamond({
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+const spaceGrotesk = Space_Grotesk({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-display",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const inter = Inter({
   weight: ["400", "500", "600"],
   subsets: ["latin"],
   variable: "--font-sans",
@@ -30,18 +25,54 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  title: "INDEX — An Ongoing Study of Balaji",
+  title: "BALAJI M — AI, Data Science & Digital Systems",
   description:
-    "An editorial digital publication documenting the identity, projects, toolkit, field notes, and evolution of Balaji M — AI & Data Science student.",
+    "Portfolio of Balaji M — B.Tech Artificial Intelligence & Data Science student at M. Kumarasamy College of Engineering, aspiring Data Analyst, and creator of DARKWAVE.",
+  authors: [{ name: "Balaji M" }],
+  keywords: [
+    "Balaji M",
+    "Data Analyst",
+    "Artificial Intelligence",
+    "Data Science",
+    "DARKWAVE",
+    "SQL",
+    "Python",
+    "Portfolio",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    url: "https://balajim.cc.cd",
+    siteName: "BALAJI M",
+    title: "BALAJI M — AI, Data Science & Digital Systems",
+    description:
+      "Portfolio of Balaji M — AI & Data Science undergraduate, aspiring Data Analyst, and creator of DARKWAVE.",
+    images: [
+      {
+        url: "/images/balaji.jpg",
+        alt: "Balaji M — AI & Data Science Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BALAJI M — AI, Data Science & Digital Systems",
+    description:
+      "Portfolio of Balaji M — AI & Data Science undergraduate, aspiring Data Analyst, and creator of DARKWAVE.",
+    images: ["/images/balaji.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${spaceMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#FFFFFF] text-[#0A0A0A] selection:bg-[#0A0A0A] selection:text-[#FFFFFF]">
+      <body className="min-h-full bg-[#F7F5F0] text-[#141820] selection:bg-[#0F766E]/20 selection:text-[#141820]">
         {children}
       </body>
     </html>
